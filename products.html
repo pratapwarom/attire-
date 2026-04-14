@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | ATTIRE</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <div class="logo">
+                <a href="index.html">ATTIRE</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="products.html?category=shirts">Shirts</a></li>
+                <li><a href="products.html?category=pants">Pants</a></li>
+                <li><a href="products.html?category=coords">Co-ords</a></li>
+                <li><a href="products.html?category=new">New Arrivals</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="Search...">
+                    <button class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                <a href="login.html" class="icon-link"><i class="fas fa-user"></i></a>
+                <a href="cart.html" class="icon-link cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Products Page Header -->
+    <div class="page-header">
+        <h1 id="category-title">All Products</h1>
+    </div>
+
+    <!-- Products Container -->
+    <div class="products-container">
+        <!-- Filters Sidebar -->
+        <aside class="filters-sidebar">
+            <div class="filter-section">
+                <h3>Filters</h3>
+                <button id="clear-filters" class="btn-small">Clear All</button>
+            </div>
+            
+            <div class="filter-section">
+                <h4>Categories</h4>
+                <div class="filter-options">
+                    <label class="filter-option">
+                        <input type="checkbox" name="category" value="shirts"> Shirts
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="category" value="pants"> Pants
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="category" value="coords"> Co-ords
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="category" value="new"> New Arrivals
+                    </label>
+                </div>
+            </div>
+            
+            <div class="filter-section">
+                <h4>Size</h4>
+                <div class="filter-options">
+                    <label class="filter-option">
+                        <input type="checkbox" name="size" value="xs"> XS
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="size" value="s"> S
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="size" value="m"> M
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="size" value="l"> L
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="size" value="xl"> XL
+                    </label>
+                </div>
+            </div>
+            
+            <div class="filter-section">
+                <h4>Color</h4>
+                <div class="color-options">
+                    <label class="color-option">
+                        <input type="checkbox" name="color" value="black">
+                        <span class="color-circle" style="background-color: black;"></span>
+                    </label>
+                    <label class="color-option">
+                        <input type="checkbox" name="color" value="white">
+                        <span class="color-circle" style="background-color: white;"></span>
+                    </label>
+                    <label class="color-option">
+                        <input type="checkbox" name="color" value="blue">
+                        <span class="color-circle" style="background-color: blue;"></span>
+                    </label>
+                    <label class="color-option">
+                        <input type="checkbox" name="color" value="green">
+                        <span class="color-circle" style="background-color: green;"></span>
+                    </label>
+                    <label class="color-option">
+                        <input type="checkbox" name="color" value="red">
+                        <span class="color-circle" style="background-color: red;"></span>
+                    </label>
+                    <label class="color-option">
+                        <input type="checkbox" name="color" value="beige">
+                        <span class="color-circle" style="background-color: beige;"></span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="filter-section">
+                <h4>Price Range</h4>
+                <div class="price-slider">
+                    <input type="range" id="price-range" min="0" max="200" step="10" value="200">
+                    <div class="price-values">
+                        <span>$0</span>
+                        <span id="price-value">$200</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Products Main Content -->
+        <main class="products-main">
+            <!-- Sort and View Options -->
+            <div class="products-header">
+                <div class="product-count">
+                    <span id="product-count">0</span> Products
+                </div>
+                <div class="sort-options">
+                    <label for="sort-select">Sort by:</label>
+                    <select id="sort-select">
+                        <option value="featured">Featured</option>
+                        <option value="newest">Newest</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="product-grid" id="products-grid">
+                <!-- Products will be loaded here via JavaScript -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>ATTIRE</h3>
+                <p>Modern clothing for the contemporary individual. Quality fabrics, timeless designs.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="products.html?category=shirts">Shirts</a></li>
+                    <li><a href="products.html?category=pants">Pants</a></li>
+                    <li><a href="products.html?category=coords">Co-ords</a></li>
+                    <li><a href="products.html?category=new">New Arrivals</a></li>
+                    <li><a href="products.html?sale=true">Sale</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Help</h4>
+                <ul>
+                    <li><a href="#">Customer Service</a></li>
+                    <li><a href="#">Track Order</a></li>
+                    <li><a href="#">Returns & Exchanges</a></li>
+                    <li><a href="#">Shipping</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Information</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ATTIRE. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Quick View Modal -->
+    <div class="modal" id="quick-view-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="quick-view-container">
+                <div class="quick-view-image">
+                    <img id="modal-image" src="/placeholder.svg" alt="Product Image">
+                </div>
+                <div class="quick-view-details">
+                    <h2 id="modal-title"></h2>
+                    <p class="modal-price" id="modal-price"></p>
+                    <p class="modal-description" id="modal-description"></p>
+                    <div class="size-selector">
+                        <h4>Size:</h4>
+                        <div class="size-options">
+                            <button class="size-btn" data-size="xs">XS</button>
+                            <button class="size-btn" data-size="s">S</button>
+                            <button class="size-btn" data-size="m">M</button>
+                            <button class="size-btn" data-size="l">L</button>
+                            <button class="size-btn" data-size="xl">XL</button>
+                        </div>
+                    </div>
+                    <div class="color-selector">
+                        <h4>Color:</h4>
+                        <div class="modal-color-options" id="modal-colors">
+                            <!-- Colors will be loaded here via JavaScript -->
+                        </div>
+                    </div>
+                    <div class="quantity-selector">
+                        <h4>Quantity:</h4>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" id="decrease-quantity">-</button>
+                            <input type="number" id="quantity" value="1" min="1" max="10">
+                            <button class="quantity-btn" id="increase-quantity">+</button>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" id="modal-add-to-cart">Add to Cart</button>
+                    <a href="#" class="view-details-link" id="view-details-link">View Full Details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

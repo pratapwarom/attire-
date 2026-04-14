@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | ATTIRE</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <div class="logo">
+                <a href="index.html">ATTIRE</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="products.html?category=shirts">Shirts</a></li>
+                <li><a href="products.html?category=pants">Pants</a></li>
+                <li><a href="products.html?category=coords">Co-ords</a></li>
+                <li><a href="products.html?category=new">New Arrivals</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="Search...">
+                    <button class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                <a href="login.html" class="icon-link"><i class="fas fa-user"></i></a>
+                <a href="cart.html" class="icon-link cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="products.html" id="category-link">Products</a>
+        <span>/</span>
+        <span id="product-name">Product Name</span>
+    </div>
+
+    <!-- Product Details -->
+    <section class="product-details">
+        <div class="product-gallery">
+            <div class="main-image">
+                <img id="main-product-image" src="/placeholder.svg" alt="Product Image">
+            </div>
+            <div class="thumbnail-images" id="thumbnail-container">
+                <!-- Thumbnail images will be loaded here via JavaScript -->
+            </div>
+        </div>
+        <div class="product-info">
+            <h1 id="product-title">Product Title</h1>
+            <p class="product-price" id="product-price">$0.00</p>
+            <div class="product-rating">
+                <div class="stars" id="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <span id="review-count">(0 reviews)</span>
+            </div>
+            <p class="product-description" id="product-description">Product description will be loaded here.</p>
+            
+            <div class="size-selector">
+                <h4>Size:</h4>
+                <div class="size-options">
+                    <button class="size-btn" data-size="xs">XS</button>
+                    <button class="size-btn" data-size="s">S</button>
+                    <button class="size-btn" data-size="m">M</button>
+                    <button class="size-btn" data-size="l">L</button>
+                    <button class="size-btn" data-size="xl">XL</button>
+                </div>
+                <a href="#" class="size-guide-link">Size Guide</a>
+            </div>
+            
+            <div class="color-selector">
+                <h4>Color:</h4>
+                <div class="color-options" id="color-options">
+                    <!-- Color options will be loaded here via JavaScript -->
+                </div>
+            </div>
+            
+            <div class="quantity-selector">
+                <h4>Quantity:</h4>
+                <div class="quantity-controls">
+                    <button class="quantity-btn" id="decrease-quantity">-</button>
+                    <input type="number" id="quantity" value="1" min="1" max="10">
+                    <button class="quantity-btn" id="increase-quantity">+</button>
+                </div>
+            </div>
+            
+            <button class="btn add-to-cart-btn" id="add-to-cart">Add to Cart</button>
+            
+            <div class="product-meta">
+                <p><strong>SKU:</strong> <span id="product-sku">SKU12345</span></p>
+                <p><strong>Category:</strong> <span id="product-category">Category</span></p>
+                <p><strong>Tags:</strong> <span id="product-tags">Tags</span></p>
+            </div>
+            
+            <div class="product-share">
+                <h4>Share:</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Details Tabs -->
+    <section class="product-tabs">
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="description">Description</button>
+            <button class="tab-btn" data-tab="additional">Additional Information</button>
+            <button class="tab-btn" data-tab="reviews">Reviews <span id="tab-review-count">(0)</span></button>
+        </div>
+        
+        <div class="tab-content">
+            <div class="tab-pane active" id="description">
+                <h3>Product Description</h3>
+                <p id="full-description">Full product description will be loaded here.</p>
+            </div>
+            
+            <div class="tab-pane" id="additional">
+                <h3>Additional Information</h3>
+                <table class="info-table">
+                    <tr>
+                        <th>Weight</th>
+                        <td id="product-weight">0.5 kg</td>
+                    </tr>
+                    <tr>
+                        <th>Dimensions</th>
+                        <td id="product-dimensions">30 × 40 × 2 cm</td>
+                    </tr>
+                    <tr>
+                        <th>Material</th>
+                        <td id="product-material">Cotton</td>
+                    </tr>
+                    <tr>
+                        <th>Care Instructions</th>
+                        <td id="product-care">Machine wash cold, tumble dry low</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="tab-pane" id="reviews">
+                <h3>Customer Reviews</h3>
+                <div class="reviews-summary">
+                    <div class="average-rating">
+                        <h4 id="average-rating">4.5</h4>
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p><span id="total-reviews">0</span> reviews</p>
+                    </div>
+                    <div class="rating-bars">
+                        <div class="rating-bar">
+                            <span>5 stars</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 70%;"></div>
+                            </div>
+                            <span>70%</span>
+                        </div>
+                        <div class="rating-bar">
+                            <span>4 stars</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 20%;"></div>
+                            </div>
+                            <span>20%</span>
+                        </div>
+                        <div class="rating-bar">
+                            <span>3 stars</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 5%;"></div>
+                            </div>
+                            <span>5%</span>
+                        </div>
+                        <div class="rating-bar">
+                            <span>2 stars</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 3%;"></div>
+                            </div>
+                            <span>3%</span>
+                        </div>
+                        <div class="rating-bar">
+                            <span>1 star</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 2%;"></div>
+                            </div>
+                            <span>2%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reviews-list" id="reviews-list">
+                    <!-- Reviews will be loaded here via JavaScript -->
+                </div>
+                
+                <div class="add-review">
+                    <h3>Add a Review</h3>
+                    <form id="review-form">
+                        <div class="form-group">
+                            <label for="review-rating">Your Rating:</label>
+                            <div class="rating-select">
+                                <i class="far fa-star" data-rating="1"></i>
+                                <i class="far fa-star" data-rating="2"></i>
+                                <i class="far fa-star" data-rating="3"></i>
+                                <i class="far fa-star" data-rating="4"></i>
+                                <i class="far fa-star" data-rating="5"></i>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="review-title">Review Title:</label>
+                            <input type="text" id="review-title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="review-content">Your Review:</label>
+                            <textarea id="review-content" rows="5" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="reviewer-name">Your Name:</label>
+                            <input type="text" id="reviewer-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reviewer-email">Your Email:</label>
+                            <input type="email" id="reviewer-email" required>
+                        </div>
+                        <button type="submit" class="btn">Submit Review</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="related-products">
+        <div class="section-title">
+            <h2>You May Also Like</h2>
+        </div>
+        <div class="product-carousel" id="related-products">
+            <!-- Related products will be loaded here via JavaScript -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>ATTIRE</h3>
+                <p>Modern clothing for the contemporary individual. Quality fabrics, timeless designs.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="products.html?category=shirts">Shirts</a></li>
+                    <li><a href="products.html?category=pants">Pants</a></li>
+                    <li><a href="products.html?category=coords">Co-ords</a></li>
+                    <li><a href="products.html?category=new">New Arrivals</a></li>
+                    <li><a href="products.html?sale=true">Sale</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Help</h4>
+                <ul>
+                    <li><a href="#">Customer Service</a></li>
+                    <li><a href="#">Track Order</a></li>
+                    <li><a href="#">Returns & Exchanges</a></li>
+                    <li><a href="#">Shipping</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Information</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ATTIRE. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
